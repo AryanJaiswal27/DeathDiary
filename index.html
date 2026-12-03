@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Death Diary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Special+Elite&family=UnifrakturMaguntia&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="config.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">†</span>
+        <div>
+          <h1>Death Diary</h1>
+          <p class="subtitle">Public daily log.</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="authBtn" class="btn btn-ghost" type="button">Owner Sign In</button>
+      </div>
+    </header>
+
+    <div id="setupBanner" class="setup-banner hidden">
+      Set <code>GITHUB_OWNER</code> and <code>GITHUB_REPO</code> in <code>config.js</code> to enable publishing from the browser.
+    </div>
+
+    <main class="main-grid">
+      <section id="composerCard" class="composer-card hidden" aria-label="Write entry">
+        <div class="card-header">
+          <span id="todayLabel" class="date-label"></span>
+          <span id="wordCount" class="muted">0 words</span>
+        </div>
+
+        <input
+          id="entryTitle"
+          class="input-title"
+          type="text"
+          maxlength="120"
+          placeholder="Title (optional)..."
+        />
+
+        <textarea
+          id="entryBody"
+          class="input-body"
+          rows="6"
+          placeholder="What did you do today?"
+        ></textarea>
+
+        <div class="composer-footer">
+          <div class="tag-row" role="group" aria-label="Tag">
+            <button class="tag-chip active" type="button" data-tag="Life">Life</button>
+            <button class="tag-chip" type="button" data-tag="Work">Work</button>
+            <button class="tag-chip" type="button" data-tag="Thought">Thought</button>
+            <button class="tag-chip" type="button" data-tag="Win">Win</button>
+          </div>
+          <div class="submit-row">
+            <button id="cancelEditBtn" class="btn btn-ghost hidden" type="button">Cancel</button>
+            <button id="saveBtn" class="btn btn-primary" type="button">Publish</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="feed-section" aria-label="Entries">
+        <div class="feed-controls">
+          <input
+            id="searchInput"
+            class="search-input"
+            type="search"
+            placeholder="Search entries..."
+          />
+          <select id="filterTag" class="filter-select" aria-label="Filter by tag">
+            <option value="ALL">All tags</option>
+            <option value="Life">Life</option>
+            <option value="Work">Work</option>
+            <option value="Thought">Thought</option>
+            <option value="Win">Win</option>
+          </select>
+        </div>
+
+        <div id="entriesList" class="entries-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="loginDialog" class="login-dialog">
+    <form id="loginForm" class="login-form" method="dialog">
+      <h2>Owner Sign In</h2>
+      <p class="muted">Paste your GitHub Personal Access Token (saved only in this browser).</p>
+      <input id="loginToken" class="input-title" type="password" placeholder="ghp_... or github_pat_..." required />
+      <p id="loginError" class="login-error hidden"></p>
+      <div class="submit-row">
+        <button id="closeLoginBtn" class="btn btn-ghost" type="button">Cancel</button>
+        <button class="btn btn-primary" type="submit">Sign In</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
